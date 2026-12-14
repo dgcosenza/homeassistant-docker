@@ -54,7 +54,17 @@ A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image o
 | Component | Resolved Version |
 | --- | --- |
 | Home Assistant | `2026.12.2` |
-| Base OS | `Debian 13 (trixie-slim)` |
+| Base OS | `Debian 13.8 (trixie-slim)` |
+| Architectures | `linux/amd64, linux/arm64` |
+| Compressed size (per arch) | `amd64: 646.5 MB, arm64: 635.2 MB` |
+| Last verified build (UTC) | `2026-12-14` |
+| Published multi-arch digest | `dgcosenza/homeassistant@sha256:d801159d16b456efc609a3ba7a56fc38d193e2656bc959bc390eef9489102d15` |
+| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:d801159d16b456efc609a3ba7a56fc38d193e2656bc959bc390eef9489102d15` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:d801159d16b456efc609a3ba7a56fc38d193e2656bc959bc390eef9489102d15` |
+| Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (40 upstream-unfixed) |
+
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-0799`, `CVE-2026-109089`, `CVE-2026-109090`, `CVE-2026-113351`, `CVE-2026-115490`, `CVE-2026-115506`, `CVE-2026-116375`, `CVE-2026-117610`, `CVE-2026-118370` (+30 more in CI artifacts).
 <!-- versions:end -->
 
 ---
