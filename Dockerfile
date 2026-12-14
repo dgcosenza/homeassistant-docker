@@ -1,0 +1,124 @@
+# syntax=docker/dockerfile:1.7
+
+ARG PYTHON_BASE=python:3.14.11-slim-trixie@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e
+ARG HA_VERSION=2026.12.2
+
+ARG IMAGE_CREATED=""
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/homeassistant-docker"
+
+# ---- Stage 1: build Home Assistant Core venv on Python 3.14 + Debian 13 ----
+FROM ${PYTHON_BASE} AS builder
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+ARG HA_VERSION
+ARG DEBIAN_FRONTEND=noninteractive
+
+RUN set -eux; \
+    apt-get update; \
+    apt-get -y --no-install-recommends upgrade; \
+    apt-get install -y --no-install-recommends \
+        autoconf \
+        build-essential \
+        ca-certificates \
+        cmake \
+        git \
+        libffi-dev \
+        libjpeg62-turbo-dev \
+        libpcap-dev \
+        libssl-dev \
+        libturbojpeg0-dev \
+        libxml2-dev \
+        libxslt1-dev \
+        pkg-config \
+        zlib1g-dev; \
+    rm -rf /var/lib/apt/lists/*; \
+    python3 -m venv /opt/homeassistant/.venv; \
+    /opt/homeassistant/.venv/bin/pip install --no-cache-dir --upgrade pip setuptools wheel uv; \
+    /opt/homeassistant/.venv/bin/uv pip install --python /opt/homeassistant/.venv/bin/python --no-cache \
+        "homeassistant==${HA_VERSION}" \
+        home-assistant-frontend \
+        hassil \
+        "urllib3>=2.8.0"; \
+    /opt/homeassistant/.venv/bin/pip uninstall -y pip setuptools wheel || true; \
+    rm -rf /opt/homeassistant/.venv/bin/pip* /root/.cache
+
+# ---- Stage 2: hardened, rootless Python 3.14 + Debian 13 runtime -----------
+FROM ${PYTHON_BASE} AS os-base
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+RUN set -eux; \
+    apt-get update; \
+    apt-get -y --no-install-recommends upgrade; \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        ffmpeg \
+        iputils-ping \
+        libjpeg62-turbo \
+        libpcap0.8t64 \
+        libssl3t64 \
+        libturbojpeg0 \
+        libxml2 \
+        libxslt1.1 \
+        tini \
+        tzdata \
+        zlib1g; \
+    apt-get clean; \
+    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* \
+        /usr/local/lib/python3.14/site-packages/pip* \
+        /usr/local/bin/pip*; \
+    groupadd --gid 1000 homeassistant; \
+    useradd --uid 1000 --gid 1000 --home-dir /config --create-home --shell /usr/sbin/nologin homeassistant
+
+COPY --from=builder /opt/homeassistant/.venv/ /opt/homeassistant/.venv/
+
+RUN /opt/homeassistant/.venv/bin/hass --version
+
+# ---- Stage 3: flattened runtime image (zero Dive waste) --------------------
+FROM scratch
+
+ARG HA_VERSION
+ARG IMAGE_CREATED
+ARG IMAGE_REVISION
+ARG IMAGE_SOURCE
+
+# hadolint ignore=DL3067
+COPY --from=os-base / /
+
+ENV PATH=/opt/homeassistant/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    TZ=Etc/UTC \
+    HOME=/config \
+    UV_CACHE_DIR=/tmp/uv-cache
+
+WORKDIR /config
+VOLUME ["/config"]
+EXPOSE 8123/tcp
+
+USER homeassistant
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD ["curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8123/manifest.json"]
+
+ENTRYPOINT ["/usr/bin/tini", "--", "/opt/homeassistant/.venv/bin/hass"]
+CMD ["--config", "/config"]
+
+LABEL org.opencontainers.image.title="Home Assistant Container (Debian 13)" \
+      org.opencontainers.image.description="Hardened, rootless multi-arch Home Assistant Container built on Debian 13 (trixie-slim) and Python 3.14, maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/homeassistant" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.version="${HA_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${IMAGE_CREATED}" \
+      org.opencontainers.image.licenses="Apache-2.0 AND MIT" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.base.name="python:3.14-slim-trixie" \
+      io.github.dgcosenza.homeassistant.upstream_version="${HA_VERSION}"

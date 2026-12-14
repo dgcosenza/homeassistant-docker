@@ -1,0 +1,21 @@
+services:
+  homeassistant:
+    image: dgcosenza/homeassistant:latest
+    container_name: homeassistant
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=1000,gid=1000,mode=1777,size=128m
+    volumes:
+      - ha_config:/config
+    ports:
+      - "8123:8123"
+    environment:
+      TZ: UTC
+
+volumes:
+  ha_config:
