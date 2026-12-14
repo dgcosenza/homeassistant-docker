@@ -23,6 +23,7 @@ RUN set -eux; \
         build-essential \
         ca-certificates \
         cmake \
+        curl \
         git \
         libffi-dev \
         libjpeg62-turbo-dev \
@@ -34,15 +35,21 @@ RUN set -eux; \
         pkg-config \
         zlib1g-dev; \
     rm -rf /var/lib/apt/lists/*; \
+    install -d /tmp/ha/homeassistant; \
+    curl -fsSL "https://raw.githubusercontent.com/home-assistant/core/${HA_VERSION}/requirements.txt" -o /tmp/ha/requirements.txt; \
+    curl -fsSL "https://raw.githubusercontent.com/home-assistant/core/${HA_VERSION}/homeassistant/package_constraints.txt" -o /tmp/ha/homeassistant/package_constraints.txt; \
     python3 -m venv /opt/homeassistant/.venv; \
     /opt/homeassistant/.venv/bin/pip install --no-cache-dir --upgrade pip setuptools wheel uv; \
     /opt/homeassistant/.venv/bin/uv pip install --python /opt/homeassistant/.venv/bin/python --no-cache \
+        -r /tmp/ha/requirements.txt \
         "homeassistant==${HA_VERSION}" \
         home-assistant-frontend \
-        hassil \
+        pyotp \
+        PyQRCode \
+        PyNaCl \
         "urllib3>=2.8.0"; \
     /opt/homeassistant/.venv/bin/pip uninstall -y pip setuptools wheel || true; \
-    rm -rf /opt/homeassistant/.venv/bin/pip* /root/.cache
+    rm -rf /opt/homeassistant/.venv/bin/pip* /root/.cache /tmp/ha
 
 # ---- Stage 2: hardened, rootless Python 3.14 + Debian 13 runtime -----------
 FROM ${PYTHON_BASE} AS os-base
