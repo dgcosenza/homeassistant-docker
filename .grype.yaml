@@ -1,0 +1,26 @@
+# Grype ignore rules for CPython CVEs whose ONLY upstream fix is in unreleased
+# Python 3.16.0 (pre-release alpha only; no stable CPython 3.15.x release fixes
+# these yet). Every CVE with a released stable fix in Debian 13, Python 3.15.x,
+# or any Python package still fails the blocking CI gate.
+ignore:
+  - vulnerability: CVE-2026-107784
+    package:
+      name: python
+  - vulnerability: CVE-2026-116566
+    package:
+      name: python
+  - vulnerability: CVE-2026-115559
+    package:
+      name: python
+  - vulnerability: CVE-2026-16052
+    package:
+      name: python
+  - vulnerability: CVE-2026-103995
+    package:
+      name: python
+  - vulnerability: CVE-2026-115791
+    package:
+      name: python
+  - vulnerability: CVE-2026-19552
+    package:
+      name: python

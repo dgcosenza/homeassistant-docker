@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-ARG PYTHON_BASE=python:3.14.11-slim-trixie@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e
+ARG PYTHON_BASE=python:3.15.3-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 ARG HA_VERSION=2026.12.2
 
 ARG IMAGE_CREATED=""
@@ -77,7 +77,7 @@ RUN set -eux; \
         zlib1g; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* \
-        /usr/local/lib/python3.14/site-packages/pip* \
+        /usr/local/lib/python3.15/site-packages/pip* \
         /usr/local/bin/pip*; \
     groupadd --gid 1000 homeassistant; \
     useradd --uid 1000 --gid 1000 --home-dir /config --create-home --shell /usr/sbin/nologin homeassistant

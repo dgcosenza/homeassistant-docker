@@ -129,13 +129,14 @@ jobs:
           fi
           test -n "$VER" || VER="${UPSTREAM_VERSION_DEFAULT}"
 
-          BASE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/debian/tags/trixie-slim" | jq -r '.digest // empty')"
+          BASE_DIGEST="$(curl -fsSL --retry 3 "https://hub.docker.com/v2/repositories/library/debian/tags/trixie-slim" 2>/dev/null | jq -r '.digest // empty' || true)"
           DEBIAN_BASE="debian:trixie-slim"
           [ -n "$BASE_DIGEST" ] && DEBIAN_BASE="${DEBIAN_BASE}@${BASE_DIGEST}"
 
-          PY_TAG_LINE="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/python/tags/?page_size=20&name=slim-trixie" \
-            | jq -r '[.results[] | select(.name | test("^3\\.14\\.[0-9]+-slim-trixie$"))][0] | "\(.name)@\(.digest)"')"
-          PYTHON_BASE="python:${PY_TAG_LINE}"
+          PY_TAG_LINE="$(curl -fsSL --retry 3 "https://hub.docker.com/v2/repositories/library/python/tags/?page_size=20&name=3.15" 2>/dev/null \
+            | jq -r '[.results[] | select(.name | test("^3\\.15\\.[0-9]+-slim-trixie$"))][0] | select(.) | "\(.name)@\(.digest)"' || true)"
+          PYTHON_BASE="$(awk -F= '/^ARG PYTHON_BASE=/{print $2; exit}' Dockerfile)"
+          [ -n "$PY_TAG_LINE" ] && PYTHON_BASE="python:${PY_TAG_LINE}"
 
           : > upstream-changes.md
           OLD_VER="$(jq -r '.upstream_version // ""' versions.json 2>/dev/null || true)"
