@@ -43,11 +43,11 @@ RUN set -eux; \
     /opt/homeassistant/.venv/bin/uv pip install --python /opt/homeassistant/.venv/bin/python --no-cache \
         -r /tmp/ha/requirements.txt \
         "homeassistant==${HA_VERSION}" \
-        home-assistant-frontend \
-        pyotp \
-        PyQRCode \
-        PyNaCl \
         "urllib3>=2.8.0"; \
+    /opt/homeassistant/.venv/bin/python -c 'import json, pathlib, homeassistant; from homeassistant.auth.mfa_modules import totp; root = pathlib.Path(homeassistant.__file__).parent; reqs = list(totp.REQUIREMENTS); [reqs.extend(json.loads((root / "components" / c / "manifest.json").read_text()).get("requirements", [])) for c in ("frontend", "recorder", "conversation", "image_upload", "assist_pipeline", "mobile_app") if (root / "components" / c / "manifest.json").exists()]; pathlib.Path("/tmp/ha/core_extra.txt").write_text("\n".join(dict.fromkeys(reqs)) + "\n")'; \
+    /opt/homeassistant/.venv/bin/uv pip install --python /opt/homeassistant/.venv/bin/python --no-cache \
+        -c /tmp/ha/homeassistant/package_constraints.txt \
+        -r /tmp/ha/core_extra.txt; \
     /opt/homeassistant/.venv/bin/pip uninstall -y pip setuptools wheel || true; \
     rm -rf /opt/homeassistant/.venv/bin/pip* /root/.cache /tmp/ha
 
