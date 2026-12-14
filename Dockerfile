@@ -48,8 +48,8 @@ RUN set -eux; \
     /opt/homeassistant/.venv/bin/uv pip install --python /opt/homeassistant/.venv/bin/python --no-cache \
         -c /tmp/ha/homeassistant/package_constraints.txt \
         -r /tmp/ha/core_extra.txt; \
-    /opt/homeassistant/.venv/bin/pip uninstall -y pip setuptools wheel || true; \
-    rm -rf /opt/homeassistant/.venv/bin/pip* /root/.cache /tmp/ha
+    /opt/homeassistant/.venv/bin/pip uninstall -y pip setuptools wheel uv || true; \
+    rm -rf /opt/homeassistant/.venv/bin/pip* /opt/homeassistant/.venv/bin/uv* /root/.cache /tmp/ha
 
 # ---- Stage 2: hardened, rootless Python 3.14 + Debian 13 runtime -----------
 FROM ${PYTHON_BASE} AS os-base
