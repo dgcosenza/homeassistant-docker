@@ -57,15 +57,15 @@ A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image o
 | Home Assistant | `2026.12.2` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Compressed size (per arch) | `amd64: 646.5 MB, arm64: 635.2 MB` |
-| Last verified build (UTC) | `2026-12-15` |
-| Published multi-arch digest | `dgcosenza/homeassistant@sha256:26f65fa5594f9907db1b4b105512739ffb2697304adf8d393f50bfd7c2dfbc19` |
-| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:26f65fa5594f9907db1b4b105512739ffb2697304adf8d393f50bfd7c2dfbc19` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:26f65fa5594f9907db1b4b105512739ffb2697304adf8d393f50bfd7c2dfbc19` |
+| Compressed size (per arch) | `amd64: 646.5 MB, arm64: 635.3 MB` |
+| Last verified build (UTC) | `2026-12-16` |
+| Published multi-arch digest | `dgcosenza/homeassistant@sha256:5cbc1005c14314a0f589aa7291aae125c94963592d2530bfc11823c58c280728` |
+| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:5cbc1005c14314a0f589aa7291aae125c94963592d2530bfc11823c58c280728` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:5cbc1005c14314a0f589aa7291aae125c94963592d2530bfc11823c58c280728` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (40 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (42 upstream-unfixed) |
 
-Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-0799`, `CVE-2026-109089`, `CVE-2026-109090`, `CVE-2026-113351`, `CVE-2026-115490`, `CVE-2026-115506`, `CVE-2026-116375`, `CVE-2026-117610`, `CVE-2026-118370` (+30 more in CI artifacts).
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-0799`, `CVE-2026-109089`, `CVE-2026-109090`, `CVE-2026-113351`, `CVE-2026-115490`, `CVE-2026-115506`, `CVE-2026-116375`, `CVE-2026-117610`, `CVE-2026-118370` (+32 more in CI artifacts).
 <!-- versions:end -->
 
 ---
