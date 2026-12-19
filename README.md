@@ -59,14 +59,14 @@ A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image o
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 646.1 MB, arm64: 634.9 MB` |
-| Last verified build (UTC) | `2026-12-18` |
-| Published multi-arch digest | `dgcosenza/homeassistant@sha256:c834a515d23fcefbc083d180b17158a981daa18fa254e86fba7ce3ceaee75966` |
-| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:c834a515d23fcefbc083d180b17158a981daa18fa254e86fba7ce3ceaee75966` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:c834a515d23fcefbc083d180b17158a981daa18fa254e86fba7ce3ceaee75966` |
+| Last verified build (UTC) | `2026-12-19` |
+| Published multi-arch digest | `dgcosenza/homeassistant@sha256:7da03fa3caef132bd01b35ae3f313cbcac6551201fbd3a880c6954ad31a038f0` |
+| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:7da03fa3caef132bd01b35ae3f313cbcac6551201fbd3a880c6954ad31a038f0` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:7da03fa3caef132bd01b35ae3f313cbcac6551201fbd3a880c6954ad31a038f0` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (43 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (45 upstream-unfixed) |
 
-Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-0799`, `CVE-2026-109089`, `CVE-2026-109090`, `CVE-2026-113351`, `CVE-2026-115490`, `CVE-2026-115506`, `CVE-2026-116375`, `CVE-2026-117610`, `CVE-2026-118370` (+33 more in CI artifacts).
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-0799`, `CVE-2026-109089`, `CVE-2026-109090`, `CVE-2026-113351`, `CVE-2026-115490`, `CVE-2026-115506`, `CVE-2026-116375`, `CVE-2026-117610`, `CVE-2026-118370` (+35 more in CI artifacts).
 <!-- versions:end -->
 
 ---
