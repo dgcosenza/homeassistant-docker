@@ -24,3 +24,6 @@ ignore:
   - vulnerability: CVE-2026-19552
     package:
       name: python
+  - vulnerability: CVE-2026-147483
+    package:
+      name: python
