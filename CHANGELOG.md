@@ -4,6 +4,20 @@ All notable changes to `dgcosenza/homeassistant` are documented in this file.
 
 Maintained by **Daniel G. Cosenza from FNX Labs**.
 
+## [2026.12.3] - 2026-12-20
+
+### Automated Daily Build
+- Verified components: Home Assistant `2026.12.3`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - Bump aioswitcher to 6.8.1 ([@thecode] - [#197797]) ([switcher_kis docs]) (dependency)
+  - Name the wake word to the Voice app only when it can verify it ([@synesthesiam] - [#196758]) ([voice_support docs])
+  - Only add PLAY_MEDIA to appropriate devices in Alexa Devices ([@jamesonuk] - [#196967]) ([alexa_devices docs])
+  - Switch brightness property between LogoLED and LightLED ([@dgomes] - [#196879]) ([v2c docs])
+  - Skip template section with a blueprint error ([@emontnemery] - [#197671]) ([template docs])
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (45 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/homeassistant@sha256:168dc2f6aeb3aed814ef62af4dcc517d549add5e32dd336c2c6a334ad6dc4bff` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
 ## [2026.12.2] - 2026-12-19
 
 ### Automated Daily Build

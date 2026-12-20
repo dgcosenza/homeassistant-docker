@@ -56,16 +56,23 @@ A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image o
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| Home Assistant | `2026.12.2` |
+| Home Assistant | `2026.12.3` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Compressed size (per arch) | `amd64: 646.1 MB, arm64: 634.9 MB` |
-| Last verified build (UTC) | `2026-12-19` |
-| Published multi-arch digest | `dgcosenza/homeassistant@sha256:7da03fa3caef132bd01b35ae3f313cbcac6551201fbd3a880c6954ad31a038f0` |
-| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:7da03fa3caef132bd01b35ae3f313cbcac6551201fbd3a880c6954ad31a038f0` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:7da03fa3caef132bd01b35ae3f313cbcac6551201fbd3a880c6954ad31a038f0` |
+| Compressed size (per arch) | `amd64: 646.3 MB, arm64: 635.1 MB` |
+| Last verified build (UTC) | `2026-12-20` |
+| Published multi-arch digest | `dgcosenza/homeassistant@sha256:168dc2f6aeb3aed814ef62af4dcc517d549add5e32dd336c2c6a334ad6dc4bff` |
+| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:168dc2f6aeb3aed814ef62af4dcc517d549add5e32dd336c2c6a334ad6dc4bff` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:168dc2f6aeb3aed814ef62af4dcc517d549add5e32dd336c2c6a334ad6dc4bff` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (45 upstream-unfixed) |
+
+**Recent upstream changes:**
+- Bump aioswitcher to 6.8.1 ([@thecode] - [#197797]) ([switcher_kis docs]) (dependency)
+- Name the wake word to the Voice app only when it can verify it ([@synesthesiam] - [#196758]) ([voice_support docs])
+- Only add PLAY_MEDIA to appropriate devices in Alexa Devices ([@jamesonuk] - [#196967]) ([alexa_devices docs])
+- Switch brightness property between LogoLED and LightLED ([@dgomes] - [#196879]) ([v2c docs])
+- Skip template section with a blueprint error ([@emontnemery] - [#197671]) ([template docs])
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-0799`, `CVE-2026-109089`, `CVE-2026-109090`, `CVE-2026-113351`, `CVE-2026-115490`, `CVE-2026-115506`, `CVE-2026-116375`, `CVE-2026-117610`, `CVE-2026-118370` (+35 more in CI artifacts).
 <!-- versions:end -->
