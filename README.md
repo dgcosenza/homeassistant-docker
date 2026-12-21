@@ -60,19 +60,12 @@ A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image o
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 646.3 MB, arm64: 635.1 MB` |
-| Last verified build (UTC) | `2026-12-20` |
-| Published multi-arch digest | `dgcosenza/homeassistant@sha256:168dc2f6aeb3aed814ef62af4dcc517d549add5e32dd336c2c6a334ad6dc4bff` |
-| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:168dc2f6aeb3aed814ef62af4dcc517d549add5e32dd336c2c6a334ad6dc4bff` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:168dc2f6aeb3aed814ef62af4dcc517d549add5e32dd336c2c6a334ad6dc4bff` |
+| Last verified build (UTC) | `2026-12-21` |
+| Published multi-arch digest | `dgcosenza/homeassistant@sha256:e285cc5b4c1404cceb89c2f8091d02aec65d72a75e1633efe5f933dc6ca9401a` |
+| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:e285cc5b4c1404cceb89c2f8091d02aec65d72a75e1633efe5f933dc6ca9401a` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:e285cc5b4c1404cceb89c2f8091d02aec65d72a75e1633efe5f933dc6ca9401a` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (45 upstream-unfixed) |
-
-**Recent upstream changes:**
-- Bump aioswitcher to 6.8.1 ([@thecode] - [#197797]) ([switcher_kis docs]) (dependency)
-- Name the wake word to the Voice app only when it can verify it ([@synesthesiam] - [#196758]) ([voice_support docs])
-- Only add PLAY_MEDIA to appropriate devices in Alexa Devices ([@jamesonuk] - [#196967]) ([alexa_devices docs])
-- Switch brightness property between LogoLED and LightLED ([@dgomes] - [#196879]) ([v2c docs])
-- Skip template section with a blueprint error ([@emontnemery] - [#197671]) ([template docs])
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-0799`, `CVE-2026-109089`, `CVE-2026-109090`, `CVE-2026-113351`, `CVE-2026-115490`, `CVE-2026-115506`, `CVE-2026-116375`, `CVE-2026-117610`, `CVE-2026-118370` (+35 more in CI artifacts).
 <!-- versions:end -->
