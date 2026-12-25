@@ -10,7 +10,7 @@
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "646.3",
+    "amd64": "646.4",
     "arm64": "635.1"
   },
   "signed": true,
@@ -22,10 +22,10 @@
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
   "debian_version": "13.8",
-  "build_date": "2026-12-24",
-  "built_at_utc": "2026-12-24T15:39:39Z",
-  "image_digest": "dgcosenza/homeassistant@sha256:3fa0128105ecee9fc86e164328f2945d6a623c88bfa0cbf4ccf6d466b721bcdb",
-  "ghcr_digest": "ghcr.io/dgcosenza/homeassistant@sha256:3fa0128105ecee9fc86e164328f2945d6a623c88bfa0cbf4ccf6d466b721bcdb",
+  "build_date": "2026-12-25",
+  "built_at_utc": "2026-12-25T15:40:16Z",
+  "image_digest": "dgcosenza/homeassistant@sha256:882447de9fd166589fb3e3c1713ffefaeecf244c0a3ac972ee83e48e2ff665fe",
+  "ghcr_digest": "ghcr.io/dgcosenza/homeassistant@sha256:882447de9fd166589fb3e3c1713ffefaeecf244c0a3ac972ee83e48e2ff665fe",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
