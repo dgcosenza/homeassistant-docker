@@ -4,6 +4,15 @@ All notable changes to `dgcosenza/homeassistant` are documented in this file.
 
 Maintained by **Daniel G. Cosenza from FNX Labs**.
 
+## [2026.12.3] - 2026-12-28
+
+### Automated Daily Build
+- Verified components: Home Assistant `2026.12.3`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: refreshed base OS, dependencies, and supply-chain attestations.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (51 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/homeassistant@sha256:7dcd76f0530d93b844563e69606b012393ce19473cde812a466c704173c7f215` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
 ## [2026.12.3] - 2026-12-27
 
 ### Automated Daily Build
