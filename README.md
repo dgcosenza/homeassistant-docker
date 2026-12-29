@@ -56,16 +56,23 @@ A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image o
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| Home Assistant | `2026.12.3` |
+| Home Assistant | `2026.12.4` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Compressed size (per arch) | `amd64: 646.5 MB, arm64: 635.2 MB` |
-| Last verified build (UTC) | `2026-12-28` |
-| Published multi-arch digest | `dgcosenza/homeassistant@sha256:7dcd76f0530d93b844563e69606b012393ce19473cde812a466c704173c7f215` |
-| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:7dcd76f0530d93b844563e69606b012393ce19473cde812a466c704173c7f215` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:7dcd76f0530d93b844563e69606b012393ce19473cde812a466c704173c7f215` |
+| Compressed size (per arch) | `amd64: 647.2 MB, arm64: 636.0 MB` |
+| Last verified build (UTC) | `2026-12-29` |
+| Published multi-arch digest | `dgcosenza/homeassistant@sha256:1f8726b93573a6aef668f1d9615f94188afbc32e22d8a4c940507dfa1b77035e` |
+| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:1f8726b93573a6aef668f1d9615f94188afbc32e22d8a4c940507dfa1b77035e` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:1f8726b93573a6aef668f1d9615f94188afbc32e22d8a4c940507dfa1b77035e` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (51 upstream-unfixed) |
+
+**Recent upstream changes:**
+- Use a progress task to wait for the Hue link button press ([@joostlek] - [#188710]) ([hue docs])
+- Fix Midea CA refrigerator humidity sensor ([@rokam] - [#199042]) ([midea docs])
+- Bump aioamazondevices to 18.3.1 ([@jamesonuk] - [#199199]) ([alexa_devices docs]) (dependency)
+- Fix event loop blocking in Open Router ([@bieniu] - [#199305]) ([open_router docs])
+- Sync Music Assistant device name when a player is renamed on the server ([@m-u-xyz] - [#199304]) ([music_assistant docs])
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-0799`, `CVE-2026-109089`, `CVE-2026-109090`, `CVE-2026-111182`, `CVE-2026-111186`, `CVE-2026-113351`, `CVE-2026-115490`, `CVE-2026-115506`, `CVE-2026-116375` (+41 more in CI artifacts).
 <!-- versions:end -->
