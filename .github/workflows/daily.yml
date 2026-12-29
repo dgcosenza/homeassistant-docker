@@ -145,12 +145,27 @@ jobs:
           fi
           test -n "$VER" || VER="${UPSTREAM_VERSION_DEFAULT}"
 
-          BASE_DIGEST="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL --retry 3 "https://hub.docker.com/v2/repositories/library/debian/tags/trixie-slim" 2>/dev/null | jq -r '.digest // empty' || true)"
-          DEBIAN_BASE="debian:trixie-slim"
-          [ -n "$BASE_DIGEST" ] && DEBIAN_BASE="${DEBIAN_BASE}@${BASE_DIGEST}"
+          resolve_multiarch_digest() {
+            local repo="$1" tag="$2" body
+            body="$(curl --retry 4 --retry-delay 5 --connect-timeout 15 --max-time 120 -fsSL "https://hub.docker.com/v2/repositories/${repo}/tags/${tag}" 2>/dev/null || true)"
+            [ -n "$body" ] || return 1
+            printf '%s' "$body" | jq -er '
+              select((.digest // "") != "")
+              | select((.images // []) | any(.os == "linux" and .architecture == "amd64" and (.status // "active") == "active" and (.digest // "") != ""))
+              | select((.images // []) | any(.os == "linux" and .architecture == "arm64" and (.status // "active") == "active" and (.digest // "") != ""))
+              | .digest
+            ' 2>/dev/null
+          }
+
+          BASE_DIGEST="$(resolve_multiarch_digest "library/debian" "trixie-slim" || true)"
+          if [ -z "$BASE_DIGEST" ]; then
+            echo "ERROR: debian:trixie-slim is missing active linux/amd64 or linux/arm64 manifests." >&2
+            exit 1
+          fi
+          DEBIAN_BASE="debian:trixie-slim@${BASE_DIGEST}"
 
           PY_TAG_LINE="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL --retry 3 "https://hub.docker.com/v2/repositories/library/python/tags/?page_size=20&name=3.15" 2>/dev/null \
-            | jq -r '[.results[] | select(.name | test("^3\\.15\\.[0-9]+-slim-trixie$"))][0] | select(.) | "\(.name)@\(.digest)"' || true)"
+            | jq -r '[.results[] | select(.name | test("^3\\.15\\.[0-9]+-slim-trixie$")) | select((.digest // "") != "") | select((.images // []) | any(.os == "linux" and .architecture == "amd64" and (.status // "active") == "active" and (.digest // "") != "")) | select((.images // []) | any(.os == "linux" and .architecture == "arm64" and (.status // "active") == "active" and (.digest // "") != ""))][0] | select(.) | "\(.name)@\(.digest)"' || true)"
           PYTHON_BASE="$(awk -F= '/^ARG PYTHON_BASE=/{print $2; exit}' Dockerfile)"
           [ -n "$PY_TAG_LINE" ] && PYTHON_BASE="python:${PY_TAG_LINE}"
 
