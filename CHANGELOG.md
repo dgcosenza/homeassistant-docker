@@ -9,15 +9,9 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
 ### Automated Daily Build
 - Verified components: Home Assistant `2026.12.4`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
-- Upstream changes:
-  - Use a progress task to wait for the Hue link button press ([@joostlek] - [#188710]) ([hue docs])
-  - Fix Midea CA refrigerator humidity sensor ([@rokam] - [#199042]) ([midea docs])
-  - Bump aioamazondevices to 18.3.1 ([@jamesonuk] - [#199199]) ([alexa_devices docs]) (dependency)
-  - Fix event loop blocking in Open Router ([@bieniu] - [#199305]) ([open_router docs])
-  - Sync Music Assistant device name when a player is renamed on the server ([@m-u-xyz] - [#199304]) ([music_assistant docs])
+- Upstream status: refreshed base OS, dependencies, and supply-chain attestations.
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (51 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/homeassistant@sha256:1f8726b93573a6aef668f1d9615f94188afbc32e22d8a4c940507dfa1b77035e` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/homeassistant@sha256:166d23f393c4f3ec53b77e2aaa5e0acbd97d77e96f12cabfed27b8722ee1592e` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ## [2026.12.3] - 2026-12-28
 
 ### Automated Daily Build
