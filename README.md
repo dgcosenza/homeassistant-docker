@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Media & Smart Home):** Local-first open-source smart home automation hub integrating thousands of IoT devices, sensors, lights, energy meters, and custom automations.
+
 A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image of [Home Assistant Container](https://www.home-assistant.io/) built on Python 3.14 with `uv` for fast integration dependency installation. Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/homeassistant`](https://hub.docker.com/r/dgcosenza/homeassistant)
@@ -84,7 +86,7 @@ Identical OCI digests are published to **Docker Hub** (`dgcosenza/homeassistant`
 | `2026` | Moving | Latest verified Home Assistant 2026.x build. |
 | `latest` | Moving | Latest verified Home Assistant build. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable digest:
 
@@ -194,5 +196,5 @@ docker buildx build \
 
 ## License
 
-- **Packaging, Dockerfile, scripts, and CI workflows:** [MIT License](https://github.com/dgcosenza/homeassistant-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Upstream application (Home Assistant):** `Apache-2.0` — see [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/homeassistant-docker/blob/main/THIRD-PARTY-NOTICES.md) and [upstream license](https://github.com/home-assistant/core/blob/dev/LICENSE.md).
+- **Packaging, Dockerfile, scripts, and CI workflows:** [MIT License](https://github.com/dgcosenza/homeassistant-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Upstream application (Home Assistant):** `Apache-2.0` - see [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/homeassistant-docker/blob/main/THIRD-PARTY-NOTICES.md) and [upstream license](https://github.com/home-assistant/core/blob/dev/LICENSE.md).
