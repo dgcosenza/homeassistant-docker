@@ -61,11 +61,11 @@ A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image o
 | Home Assistant | `2026.12.4` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Compressed size (per arch) | `amd64: 647.2 MB, arm64: 636.0 MB` |
-| Last verified build (UTC) | `2027-01-01` |
-| Published multi-arch digest | `dgcosenza/homeassistant@sha256:445364701440228dde1cd66782553edf1a719205096309bae171ab39dc1b1d4f` |
-| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:445364701440228dde1cd66782553edf1a719205096309bae171ab39dc1b1d4f` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:445364701440228dde1cd66782553edf1a719205096309bae171ab39dc1b1d4f` |
+| Compressed size (per arch) | `amd64: 647.1 MB, arm64: 635.9 MB` |
+| Last verified build (UTC) | `2027-01-02` |
+| Published multi-arch digest | `dgcosenza/homeassistant@sha256:fd798da2b530ff81959f48dd14604b97de884283d5ab5dd0201ece21dbbf5353` |
+| GHCR mirror | `ghcr.io/dgcosenza/homeassistant@sha256:fd798da2b530ff81959f48dd14604b97de884283d5ab5dd0201ece21dbbf5353` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/homeassistant@sha256:fd798da2b530ff81959f48dd14604b97de884283d5ab5dd0201ece21dbbf5353` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (52 upstream-unfixed) |
 
